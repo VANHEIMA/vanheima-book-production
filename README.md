@@ -1,31 +1,32 @@
 # VANHEIMA Book Production
 
-Vivliostyle-based book production scaffold for print-ready PDF output.
+Reusable book-production scaffold for DIN A5 publications, set in monochrome with Vivliostyle.
 
-## Quick Start
+## Build locally
 
-```bash
+Requires Node.js 22 or later.
+
+```sh
 npm install
-vivliostyle build
+npm run build
 ```
 
-## File Structure
+The build creates `vanheima-sample.pdf`. To preview the publication in a browser, run `npm run preview`.
 
-| File | Purpose |
-|------|---------|
-| `vivliostyle.config.js` | Book layout & output configuration |
-| `package.json` | Build dependencies |
-| `src/chapters/` | Individual chapter HTML files |
-| `src/styles/` | Print stylesheets |
-| `.github/workflows/build.yml` | Automated PDF build on push/PR |
+## Project files
 
-## Development
+- `vivliostyle.config.js` — publication metadata, DIN A5 page size, HTML entry and PDF output
+- `src/chapters/sample.html` — original sample chapter for layout checks
+- `src/styles/vanheima.css` — monochrome print styles
+- `.github/workflows/build.yml` — cloud PDF build and downloadable Actions artifact
+- `package.json` — pinned Vivliostyle CLI dependency and build scripts
 
-1. Edit chapter HTML files in `src/chapters/`.
-2. Adjust layout in `vivliostyle.config.js`.
-3. Run `vivliostyle build` to generate the PDF.
-4. A draft PDF is also served at `http://localhost:4466` with `vivliostyle serve`.
+The sample chapter is generic layout copy. It does not contain text from the pilot manuscript.
 
-## CI
+## GitHub Actions
 
-A GitHub Actions workflow in `.github/workflows/build.yml` builds the PDF on every push and pull request, uploading the artifact for download.
+Every push to `main`, pull request targeting `main`, or manual workflow dispatch runs the PDF build. On success, download the `vanheima-din-a5-sample` artifact from the workflow run. Artifacts are retained for 14 days.
+
+## Adding manuscript chapters
+
+Add chapter HTML files under `src/chapters/`, then list them in `entry` in `vivliostyle.config.js`. Review the source manuscript before adding any pilot-book text.
