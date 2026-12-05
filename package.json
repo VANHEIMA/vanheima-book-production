@@ -1,12 +1,14 @@
 {
   "name": "vanheima-book-production",
   "version": "1.0.0",
-  "description": "Vivliostyle-based book production scaffold for VANHEIMA",
+  "private": true,
+  "type": "module",
+  "description": "Reusable Vivliostyle book production scaffold for VANHEIMA",
   "scripts": {
     "build": "vivliostyle build",
-    "serve": "vivliostyle serve"
+    "preview": "vivliostyle preview"
   },
   "devDependencies": {
-    "@vivliostyle/cli": "^6.0.0"
+    "@vivliostyle/cli": "^11.4.0"
   }
 }
